@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Demi-Dièse — jeu de rythme microtonal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpolygon points=%274,1 12,1 16,8 12,15 4,15 0,8%27 fill=%27%23dffbff%27/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/demi-diese/assets/index-Cnj-_WAf.js"></script>
+  <link rel="stylesheet" crossorigin href="/demi-diese/assets/index-HKIqOQU_.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette"></div>
+<div id="hud" class="hidden">
+  <div class="progress"><i id="prog"></i></div>
+  <div class="tl"><div id="songTitle"></div><div id="section" class="dim"></div></div>
+  <div class="tr"><div id="score">0</div><div class="mult" id="mult">×1</div><div id="acc" class="dim">100 %</div></div>
+  <div class="bl"><div id="combo">0</div><div class="dim" data-i18n="combo"></div></div>
+  <div class="br"><div id="meter"><b id="meterSig">4/4</b><span id="meterDots"></span></div><div id="bpm" class="dim"></div></div>
+  <div id="judgement"></div>
+  <div id="autoTag" class="hidden" data-i18n="autoplayOn"></div>
+  <div id="qtHint">½♯</div>
+</div>
+
+<section id="title" class="panel">
+  <h1>DEMI<span>-</span>DIÈSE</h1>
+  <p class="tag" data-i18n="tagline"></p>
+  <div class="buttons">
+    <button id="bPlay" class="primary" data-i18n="play"></button>
+    <button id="bAuto" data-i18n="auto"></button>
+    <button id="bImport" data-i18n="importer"></button>
+    <button id="bCal" data-i18n="calibrate"></button>
+  </div>
+  <label class="row"><span data-i18n="speed"></span><input id="speed" type="range" min="6" max="20" step="0.5" value="11" /></label>
+  <p class="controls" data-i18n="controls"></p>
+  <div class="legend"><span class="gem"></span> note · <span class="hex"></span> quart de ton (+50 ¢) → tenir Espace</div>
+  <button id="bLang" class="ghost" data-i18n="lang"></button>
+  <p id="status" class="dim"></p>
+</section>
+
+<section id="pause" class="panel hidden">
+  <h2 data-i18n="paused"></h2>
+  <div class="buttons"><button id="bResume" class="primary" data-i18n="resume"></button><button id="bRestart" data-i18n="restart"></button><button id="bMenu" data-i18n="menu"></button></div>
+</section>
+
+<section id="results" class="panel hidden">
+  <h2 data-i18n="results"></h2>
+  <div id="grade"></div>
+  <table id="resTable"></table>
+  <div class="buttons"><button id="bAgain" class="primary" data-i18n="restart"></button><button id="bMenu2" data-i18n="menu"></button></div>
+</section>
+
+<section id="cal" class="panel hidden">
+  <h2 data-i18n="calTitle"></h2>
+  <p data-i18n="calHelp"></p>
+  <div id="calPulse"></div>
+  <p id="calOut" class="big"></p>
+  <label class="row"><span data-i18n="input"></span><input id="inOff" type="number" step="1" /></label>
+  <label class="row"><span data-i18n="visual"></span><input id="visOff" type="number" step="1" /></label>
+  <div class="buttons"><button id="bCalGo" class="primary" data-i18n="calStart"></button><button id="bCalClose" data-i18n="close"></button></div>
+</section>
+
+<section id="editor" class="panel wide hidden">
+  <h2 data-i18n="edTitle"></h2>
+  <p class="warn" data-i18n="edWarn"></p>
+  <div class="grid2">
+    <label><span data-i18n="audioFile"></span><input id="fAudio" type="file" accept="audio/*" /></label>
+    <label><span data-i18n="chartFile"></span><input id="fChart" type="file" accept=".json,application/json" /></label>
+    <label><span data-i18n="midiFile"></span><input id="fMidi" type="file" accept=".mid,.midi,audio/midi" /></label>
+    <label><span data-i18n="title"></span><input id="eTitle" type="text" value="Ma chanson" /></label>
+    <label><span data-i18n="bpm"></span><input id="eBpm" type="number" step="0.01" value="120" /></label>
+    <label><span data-i18n="offset"></span><input id="eOff" type="number" step="1" value="0" /></label>
+    <label><span data-i18n="meter"></span><span class="meterIn"><input id="eNum" type="number" min="1" max="32" value="7" /> / <select id="eDen"><option>4</option><option selected>8</option><option>16</option><option>2</option></select></span></label>
+    <label><span data-i18n="grid"></span><select id="eGrid"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label>
+    <label><span data-i18n="sens"></span><input id="eSens" type="range" min="0.02" max="0.5" step="0.01" value="0.12" /></label>
+  </div>
+  <div class="buttons">
+    <button id="bAnalyze" data-i18n="analyze"></button><button id="bDraft" data-i18n="draft"></button>
+    <button id="bEdPlay" class="primary" data-i18n="playIt"></button><button id="bEdAuto" data-i18n="autoIt"></button>
+    <button id="bExport" data-i18n="exportIt"></button><button id="bEdClose" data-i18n="close"></button>
+  </div>
+  <pre id="edLog"></pre>
+</section>
+</body>
+</html>
