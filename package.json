@@ -1,0 +1,22 @@
+{
+  "name": "demi-diese",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demi-Dièse — jeu de rythme microtonal (24-TET) dans le navigateur, Three.js + Web Audio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49",
+    "vite": "^6.4.6",
+    "vitest": "^2.1.9"
+  }
+}
