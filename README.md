@@ -1,5 +1,7 @@
 # Demi-Dièse
 
+**▶ Jouer : https://lgcarrier.github.io/demi-diese/**
+
 Moteur de départ pour un jeu de rythme à la Guitar Hero, dans le navigateur (Three.js + Web Audio), pensé pour la **guitare microtonale** : quarts de ton (24-TET), mesures composées (5/4, 7/8, 11/8…), changements de tempo et de mesure.
 
 Inspiré par le math rock microtonal québécois. Le nom, la direction artistique, la musique de démo et le code sont originaux. Le jeu n'utilise ni le nom, ni le logo, ni les costumes, ni les enregistrements d'un groupe existant.
@@ -106,4 +108,4 @@ tests/smoke.mjs test navigateur
 - Le moteur n'utilise pas de `AudioWorklet` : la précision est celle de `currentTime` (quelques ms), ce qui suffit pour des fenêtres de ±35 ms.
 - Le mixage de la démo synthétique est fonctionnel, pas « produit ».
 
-Tous droits réservés (dépôt privé).
+Tous droits réservés. Le code est public pour consultation, mais aucune licence open source n'est accordée.
